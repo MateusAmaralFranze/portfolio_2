@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mateus Amaral Franze — Front-End Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B1E3D;
+    --ink-2:#12294f;
+    --ink-3:#0e2244;
+    --paper:#F4F1E8;
+    --paper-dim:rgba(244,241,232,0.6);
+    --paper-faint:rgba(244,241,232,0.35);
+    --amber:#F5A623;
+    --amber-dim:#c98a1c;
+    --line:rgba(244,241,232,0.14);
+    --mono:'JetBrains Mono', monospace;
+    --sans:'Inter', -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink); color:var(--paper); font-family:var(--sans);
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:40px 40px;
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+  .container{max-width:920px; margin:0 auto; padding:0 24px;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50; background:rgba(11,30,61,0.85); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .container{display:flex; justify-content:space-between; align-items:center; height:64px;}
+  .brand{font-family:var(--mono); font-weight:700; font-size:14px; letter-spacing:1px;}
+  .brand span{color:var(--amber);}
+  .navlinks{display:flex; gap:28px; font-family:var(--mono); font-size:12px; letter-spacing:0.5px;}
+  .navlinks a{color:var(--paper-dim); transition:color .15s;}
+  .navlinks a:hover{color:var(--amber);}
+
+  /* HERO */
+  .hero{padding:100px 0 80px; position:relative;}
+  .hero .tag{
+    font-family:var(--mono); font-size:12px; color:var(--amber); letter-spacing:2px;
+    text-transform:uppercase; margin-bottom:18px; display:flex; align-items:center; gap:10px;
+  }
+  .hero .tag::before{content:''; width:8px; height:8px; background:var(--amber); border-radius:50%; display:inline-block;}
+  h1{
+    font-size:clamp(38px, 6vw, 64px); font-weight:800; line-height:1.05; letter-spacing:-1px;
+    max-width:760px;
+  }
+  h1 .accent{color:var(--amber); font-style:italic; font-family:var(--mono); font-weight:400;}
+  .hero p{font-size:18px; color:var(--paper-dim); max-width:520px; margin-top:22px; line-height:1.6;}
+  .hero-cta{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:13px; font-weight:700; padding:14px 24px; border-radius:6px;
+    letter-spacing:0.5px; transition:all .15s; display:inline-block;
+  }
+  .btn.primary{background:var(--amber); color:var(--ink);}
+  .btn.primary:hover{background:var(--amber-dim);}
+  .btn.ghost{border:1px solid var(--line); color:var(--paper);}
+  .btn.ghost:hover{border-color:var(--amber); color:var(--amber);}
+
+  .blueprint-frame{
+    position:absolute; right:24px; top:100px; width:180px; height:180px;
+    border:1px dashed var(--line); display:none;
+  }
+  @media(min-width:900px){ .blueprint-frame{display:block;} }
+  .blueprint-frame::before, .blueprint-frame::after{
+    content:''; position:absolute; background:var(--amber);
+  }
+  .blueprint-frame::before{width:12px; height:1px; top:-1px; left:-1px;}
+  .blueprint-frame::after{width:1px; height:12px; top:-1px; left:-1px;}
+
+  /* SECTION HEADERS */
+  .section{padding:70px 0;}
+  .section-head{display:flex; align-items:baseline; gap:16px; margin-bottom:40px;}
+  .section-num{font-family:var(--mono); color:var(--amber-dim); font-size:14px;}
+  .section-title{font-size:28px; font-weight:800; letter-spacing:-0.5px;}
+  .section-line{flex:1; height:1px; background:var(--line);}
+
+  /* PROJECTS */
+  .project{
+    border:1px solid var(--line); border-radius:10px; margin-bottom:24px; overflow:hidden;
+    background:var(--ink-2); transition:border-color .2s;
+    display:grid; grid-template-columns:1fr; 
+  }
+  @media(min-width:760px){ .project{grid-template-columns:1.1fr 1fr;} }
+  .project:hover{border-color:var(--amber-dim);}
+  .project-preview{
+    background:var(--ink-3); display:flex; align-items:center; justify-content:center;
+    padding:28px; position:relative; min-height:200px;
+  }
+  .project-preview .frame-label{
+    position:absolute; top:14px; left:16px; font-family:var(--mono); font-size:10px;
+    color:var(--paper-faint); letter-spacing:1px;
+  }
+  .mini-preview{width:100%; max-width:260px; border-radius:8px; border:1px solid var(--line); overflow:hidden; box-shadow:0 20px 40px -20px rgba(0,0,0,0.6);}
+  .mini-preview img{width:100%; display:block;}
+  .project-body{padding:32px;}
+  .project-status{font-family:var(--mono); font-size:11px; color:var(--amber); letter-spacing:1px; margin-bottom:10px;}
+  .project-body h3{font-size:22px; font-weight:700; margin-bottom:10px;}
+  .project-body p{color:var(--paper-dim); font-size:14.5px; line-height:1.6; margin-bottom:16px;}
+  .stack{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px;}
+  .stack span{
+    font-family:var(--mono); font-size:11px; color:var(--paper-dim); border:1px solid var(--line);
+    padding:4px 9px; border-radius:4px;
+  }
+  .project-links{display:flex; gap:16px; font-family:var(--mono); font-size:12px;}
+  .project-links a{color:var(--amber); border-bottom:1px solid transparent;}
+  .project-links a:hover{border-bottom-color:var(--amber);}
+
+  /* SKILLS */
+  .skills-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:2px; border:1px solid var(--line); border-radius:10px; overflow:hidden;}
+  @media(min-width:640px){ .skills-grid{grid-template-columns:repeat(4, 1fr);} }
+  .skill-cell{background:var(--ink-2); padding:22px 18px;}
+  .skill-cell .k{font-family:var(--mono); font-size:10px; color:var(--amber); letter-spacing:1px; margin-bottom:8px; display:block;}
+  .skill-cell .v{font-size:14px; line-height:1.5;}
+
+  /* FOOTER / CONTACT */
+  footer{border-top:1px solid var(--line); padding:60px 0 40px;}
+  .contact-title{font-size:32px; font-weight:800; margin-bottom:16px; letter-spacing:-0.5px;}
+  .contact-sub{color:var(--paper-dim); margin-bottom:30px; max-width:480px;}
+  .contact-links{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:50px;}
+  .footer-meta{
+    display:flex; justify-content:space-between; font-family:var(--mono); font-size:11px;
+    color:var(--paper-faint); flex-wrap:wrap; gap:10px; border-top:1px solid var(--line); padding-top:24px;
+  }
+
+  @media (prefers-reduced-motion: no-preference){
+    .fade-up{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+    .fade-up.in{opacity:1; transform:translateY(0);}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="brand">MATEUS<span>.DEV</span></div>
+    <div class="navlinks">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="tag">Available for front-end internships</div>
+    <h1>Building interfaces,<br>one <span class="accent">component</span> at a time.</h1>
+    <p>I'm Mateus Amaral Franze — a Software Engineering student focused on front-end development. I turn ideas into clean, responsive React interfaces, and I'm looking for an internship to build real things with a real team.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#work">See the work →</a>
+      <a class="btn ghost" href="https://github.com/MateusAmaralFranze" target="_blank">GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/mateus-amaraldev/" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+  <div class="blueprint-frame"></div>
+</section>
+
+<section class="section" id="work">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <span class="section-title">Selected Work</span>
+      <span class="section-line"></span>
+    </div>
+
+    <div class="project fade-up">
+      <div class="project-preview">
+        <span class="frame-label">// live preview</span>
+        <div class="mini-preview"><img src="https://placehold.co/520x360/12294f/F5A623?text=TaskFlow" alt="TaskFlow preview"></div>
+      </div>
+      <div class="project-body">
+        <div class="project-status">● SHIPPED</div>
+        <h3>TaskFlow</h3>
+        <p>A minimal task manager built to practice state management without a framework: add, complete, filter, and delete tasks, with everything persisted to local storage so your list survives a refresh.</p>
+        <div class="stack"><span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>localStorage</span></div>
+        <div class="project-links">
+          <a href="taskflow.html" target="_blank">View live →</a>
+          <a href="https://github.com/MateusAmaralFranze" target="_blank">Source</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project fade-up">
+      <div class="project-preview">
+        <span class="frame-label">// live preview</span>
+        <div class="mini-preview"><img src="https://placehold.co/520x360/12294f/F5A623?text=QuoteForge" alt="QuoteForge preview"></div>
+      </div>
+      <div class="project-body">
+        <div class="project-status">● SHIPPED</div>
+        <h3>QuoteForge</h3>
+        <p>A quote generator that fetches live data from a public API, with a graceful offline fallback, one-click copy, and share-to-X — built to practice async JavaScript and working with a real external API.</p>
+        <div class="stack"><span>JavaScript</span><span>Fetch API</span><span>HTML5</span><span>CSS3</span></div>
+        <div class="project-links">
+          <a href="quoteforge.html" target="_blank">View live →</a>
+          <a href="https://github.com/MateusAmaralFranze" target="_blank">Source</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project fade-up">
+      <div class="project-preview">
+        <span class="frame-label">// live preview</span>
+        <div class="mini-preview"><img src="https://placehold.co/520x360/12294f/F5A623?text=Portfolio+v1" alt="Portfolio preview"></div>
+      </div>
+      <div class="project-body">
+        <div class="project-status">● SHIPPED</div>
+        <h3>Personal Portfolio (v1)</h3>
+        <p>My first React-based personal site: component-based architecture, fully responsive, and deployed on Vercel. The starting point for everything else on this page.</p>
+        <div class="stack"><span>React</span><span>Vercel</span><span>CSS3</span></div>
+        <div class="project-links">
+          <a href="https://portifolio-ten-omega-63.vercel.app/" target="_blank">View live →</a>
+          <a href="https://github.com/MateusAmaralFranze" target="_blank">Source</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <span class="section-title">Toolbox</span>
+      <span class="section-line"></span>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-cell"><span class="k">LANGUAGES</span><div class="v">JavaScript (ES6+)</div></div>
+      <div class="skill-cell"><span class="k">FRONT-END</span><div class="v">React, HTML5, CSS3</div></div>
+      <div class="skill-cell"><span class="k">TOOLS</span><div class="v">Git, GitHub, Vercel</div></div>
+      <div class="skill-cell"><span class="k">CONCEPTS</span><div class="v">Component architecture, responsive design, state management</div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="container">
+    <div class="contact-title">Let's build something.</div>
+    <p class="contact-sub">Open to front-end developer internships. If you're hiring, I'd love to hear from you.</p>
+    <div class="contact-links">
+      <a class="btn primary" href="https://www.linkedin.com/in/mateus-amaraldev/" target="_blank">LinkedIn →</a>
+      <a class="btn ghost" href="https://github.com/MateusAmaralFranze" target="_blank">GitHub →</a>
+    </div>
+    <div class="footer-meta">
+      <span>MATEUS AMARAL FRANZE</span>
+      <span>SÃO PAULO, BRAZIL</span>
+      <span>BUILT WITH HTML / CSS / JS</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.fade-up');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+  }, {threshold: 0.15});
+  els.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuoteForge — Random Quote Generator</title>
+<style>
+  :root{
+    --ink:#0B1E3D;
+    --ink-2:#12294f;
+    --paper:#F4F1E8;
+    --amber:#F5A623;
+    --amber-dim:#c98a1c;
+    --line:rgba(244,241,232,0.14);
+    --mono:'JetBrains Mono', 'Courier New', monospace;
+    --sans:'Inter', -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--ink); color:var(--paper); font-family:var(--sans);
+    min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:32px 32px;
+  }
+  .card{
+    max-width:600px; width:100%; background:var(--ink-2); border:1px solid var(--line);
+    border-radius:10px; padding:40px; position:relative;
+  }
+  .tag{font-family:var(--mono); font-size:12px; letter-spacing:2px; color:var(--amber); text-transform:uppercase; margin-bottom:20px;}
+  .mark{font-family:var(--mono); font-size:48px; color:var(--amber); line-height:0.5; opacity:0.6;}
+  blockquote{
+    font-size:26px; line-height:1.4; font-weight:600; margin:12px 0 20px; min-height:120px;
+    display:flex; align-items:center;
+  }
+  cite{display:block; font-family:var(--mono); font-size:13px; color:rgba(244,241,232,0.55); font-style:normal;}
+  .actions{display:flex; gap:10px; margin-top:28px; flex-wrap:wrap;}
+  button{
+    background:var(--amber); color:var(--ink); border:none; padding:12px 20px;
+    border-radius:6px; font-weight:700; font-size:13px; cursor:pointer; font-family:var(--sans);
+    transition:background .15s;
+  }
+  button:hover{background:var(--amber-dim);}
+  button.ghost{background:transparent; border:1px solid var(--line); color:var(--paper);}
+  button.ghost:hover{border-color:var(--amber); color:var(--amber); background:transparent;}
+  .status{font-family:var(--mono); font-size:11px; color:rgba(244,241,232,0.35); margin-top:20px;}
+  .toast{
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--amber); color:var(--ink); padding:10px 18px; border-radius:6px;
+    font-family:var(--mono); font-size:12px; font-weight:700; opacity:0; transition:all .25s;
+    pointer-events:none;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="tag">// pulled live from an open quotes API</div>
+    <div class="mark">“</div>
+    <blockquote id="quoteText">Loading a fresh quote…</blockquote>
+    <cite id="quoteAuthor"></cite>
+    <div class="actions">
+      <button id="newBtn">New Quote</button>
+      <button class="ghost" id="copyBtn">Copy</button>
+      <button class="ghost" id="tweetBtn">Share on X</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+<script>
+  const quoteText = document.getElementById('quoteText');
+  const quoteAuthor = document.getElementById('quoteAuthor');
+  const newBtn = document.getElementById('newBtn');
+  const copyBtn = document.getElementById('copyBtn');
+  const tweetBtn = document.getElementById('tweetBtn');
+  const statusEl = document.getElementById('status');
+  const toast = document.getElementById('toast');
+
+  // Local fallback set so the demo always works even if the API is unreachable
+  const fallback = [
+    { text: "Simplicity is the soul of efficiency.", author: "Austin Freeman" },
+    { text: "First, solve the problem. Then, write the code.", author: "John Johnson" },
+    { text: "Code is like humor. When you have to explain it, it's bad.", author: "Cory House" },
+  ];
+
+  let current = null;
+
+  async function fetchQuote(){
+    statusEl.textContent = 'fetching…';
+    try{
+      const res = await fetch('https://api.quotable.io/random?tags=technology|wisdom');
+      if(!res.ok) throw new Error('bad response');
+      const data = await res.json();
+      current = { text: data.content, author: data.author };
+      statusEl.textContent = 'source: api.quotable.io';
+    }catch(err){
+      current = fallback[Math.floor(Math.random() * fallback.length)];
+      statusEl.textContent = 'offline fallback set';
+    }
+    render();
+  }
+
+  function render(){
+    quoteText.textContent = current.text;
+    quoteAuthor.textContent = '— ' + current.author;
+  }
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+
+  newBtn.addEventListener('click', fetchQuote);
+
+  copyBtn.addEventListener('click', () => {
+    if(!current) return;
+    navigator.clipboard.writeText(`"${current.text}" — ${current.author}`);
+    showToast('Copied to clipboard');
+  });
+
+  tweetBtn.addEventListener('click', () => {
+    if(!current) return;
+    const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(`"${current.text}" — ${current.author}`)}`;
+    window.open(url, '_blank');
+  });
+
+  fetchQuote();
+</script>
+</body>
+</html>
